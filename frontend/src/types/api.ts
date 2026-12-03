@@ -191,6 +191,7 @@ export interface DeliveryZone { id: number; name: string; fee: number; min_order
 export interface DayHours { date?: string; day_of_week: number; opens_at: string | null; closes_at: string | null; is_closed: boolean; note?: string | null }
 
 export interface Restaurant {
+  id: number;
   name: string;
   slug: string;
   tagline: string | null;

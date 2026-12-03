@@ -22,6 +22,7 @@ class RestaurantResource extends JsonResource
         }
 
         return [
+            'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
             'tagline' => $this->translate('tagline'),

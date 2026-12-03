@@ -30,6 +30,7 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
     Route::get('seo', [\App\Http\Controllers\WebController::class, 'seo']);
     Route::get('content/faq', [\App\Http\Controllers\WebController::class, 'faq']);
     Route::get('allergens', [RestaurantController::class, 'allergens']);
+    Route::get('offers', [RestaurantController::class, 'offers']);
     Route::get('tables/{token}', [RestaurantController::class, 'table']);
 
     Route::get('categories', [MenuController::class, 'categories']);

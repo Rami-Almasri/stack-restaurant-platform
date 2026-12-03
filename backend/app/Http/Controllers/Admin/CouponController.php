@@ -87,6 +87,7 @@ class CouponController extends Controller
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after:starts_at'],
             'is_active' => ['sometimes', 'boolean'],
+            'is_public' => ['sometimes', 'boolean'],
         ]));
     }
 
@@ -94,7 +95,7 @@ class CouponController extends Controller
     {
         return $c->only(['id', 'code', 'description', 'value', 'max_discount', 'min_order_amount', 'free_ingredient_id', 'buy_quantity',
             'get_quantity', 'eligible_product_ids', 'eligible_category_ids', 'first_order_only', 'usage_limit', 'per_customer_limit',
-            'used_count', 'is_active']) + [
+            'used_count', 'is_active', 'is_public']) + [
                 'type' => $c->type->value,
                 'starts_at' => $c->starts_at?->toIso8601String(),
                 'ends_at' => $c->ends_at?->toIso8601String(),

@@ -117,7 +117,7 @@ class DatabaseSeeder extends Seeder
             ['SUMMER20', 'percent', 2000, ['en' => 'Summer special (expired)', 'ar' => 'عرض الصيف (منتهي)'], ['ends_at' => now()->subMonth()]],
         ] as [$code, $type, $value, $desc, $extra]) {
             Coupon::withTrashed()->updateOrCreate(['restaurant_id' => $r->id, 'code' => $code], array_merge([
-                'type' => $type, 'value' => $value, 'description' => $desc, 'is_active' => true, 'deleted_at' => null,
+                'type' => $type, 'value' => $value, 'description' => $desc, 'is_active' => true, 'is_public' => $code !== 'SUMMER20', 'deleted_at' => null,
                 'min_order_amount' => 0, 'max_discount' => null, 'first_order_only' => false, 'starts_at' => null, 'ends_at' => null,
             ], $extra));
         }
