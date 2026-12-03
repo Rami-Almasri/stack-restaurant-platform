@@ -121,7 +121,7 @@ export function FoodStack({ layers, layout = 'stack', size = 'lg', interactive =
   return (
     <div className={className}>
       <div
-        role={interactive ? 'img' : 'img'}
+        role="img"
         aria-label={description}
         tabIndex={interactive ? 0 : -1}
         onKeyDown={onKey}
