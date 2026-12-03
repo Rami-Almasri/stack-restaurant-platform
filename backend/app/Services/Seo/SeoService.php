@@ -29,7 +29,7 @@ class SeoService
             'title' => "$brand — $tagline",
             'description' => $r->translate('description') ?? $tagline,
             'canonical' => $base.($path === '/' ? '/' : $path),
-            'image' => $base.'/og-default.png',
+            'image' => rtrim(config('app.url'), '/').'/og-default.png',
             'type' => 'website',
             'robots' => 'index,follow',
             'json_ld' => [],

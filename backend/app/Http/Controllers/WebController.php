@@ -118,6 +118,22 @@ class WebController extends Controller
         return response($disk->get($path), 200, ['Content-Type' => 'image/png', 'Cache-Control' => 'public, max-age=86400']);
     }
 
+    /** Default social preview: the featured product's real default stack. Cached per catalog version. */
+    public function defaultImage(OgImageRenderer $renderer, ConfigurationResolver $resolver, ProductLoader $loader): Response
+    {
+        $r = $this->restaurant();
+        $path = 'og/default-'.\App\Services\Builder\CatalogCache::version().'.png';
+        $disk = Storage::disk('public');
+        if (! $disk->exists($path)) {
+            $product = Product::where('restaurant_id', $r->id)->published()->where('is_featured', true)->where('builder_template', 'burger')->where('type', 'item')->first()
+                ?? Product::where('restaurant_id', $r->id)->published()->first();
+            $layers = $product ? $resolver->resolve($loader->load($product), null)->layers : [];
+            $disk->put($path, $renderer->render($layers, $r->translate('tagline') ?? $r->name, $r->name, $r->branding['primary'] ?? '#E8590C'));
+        }
+
+        return response($disk->get($path), 200, ['Content-Type' => 'image/png', 'Cache-Control' => 'public, max-age=86400']);
+    }
+
     public function downloadExport(Request $request, DataRequest $dataRequest): StreamedResponse
     {
         abort_unless($request->hasValidSignature(), 403, 'This link has expired.');
