@@ -101,7 +101,7 @@ export default function ProductEditor() {
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [presetDraft, setPresetDraft] = useState<Configuration | null>(null);
-  const ingredients = ingredientsApi.data?.items ?? [];
+  const ingredients = useMemo(() => ingredientsApi.data?.items ?? [], [ingredientsApi.data]);
 
   useEffect(() => {
     if (remote.data) {
