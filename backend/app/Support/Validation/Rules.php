@@ -41,6 +41,7 @@ final class Rules
             "$prefix.shadow" => ['nullable', 'numeric', 'between:0,1'],
             "$prefix.tilt" => ['nullable', 'numeric', 'between:-15,15'],
             "$prefix.visible" => ['nullable', 'boolean'],
+            "$prefix.pattern" => ['nullable', 'in:none,seeds,grill,dots'],
         ];
     }
 

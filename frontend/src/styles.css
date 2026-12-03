@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/*
+ * STACK design tokens. Semantic colours are CSS variables so dark mode and admin branding
+ * (--brand, --radius-brand set from restaurant settings) apply everywhere.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand: #e8590c;
+  --brand-ink: #1b1410;
+  --radius-brand: 16px;
+  --bg: #fff8f0;
+  --surface: #ffffff;
+  --surface-2: #fbf1e6;
+  --ink: #1b1410;
+  --muted: #6b5b4e;
+  --line: #eadfd3;
+  --success: #2f9e44;
+  --danger: #d6336c;
+  --warning: #f08c00;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #120e0b;
+  --surface: #1c1612;
+  --surface-2: #261e18;
+  --ink: #f6eee6;
+  --muted: #b5a698;
+  --line: #3a2f27;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --radius-brand: var(--radius-brand);
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', 'Geeza Pro', Tahoma, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, 'Noto Kufi Arabic', 'Geeza Pro', sans-serif;
+  --shadow-card: 0 1px 2px rgb(27 20 16 / 0.05), 0 8px 24px -12px rgb(27 20 16 / 0.18);
+  --shadow-float: 0 18px 48px -20px rgb(27 20 16 / 0.45);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 380px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--brand) 70%, transparent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  ::selection { background: color-mix(in oklab, var(--brand) 30%, transparent); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  [dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { letter-spacing: 0; }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+  .flip-rtl { transform: scaleX(var(--dir-flip, 1)); }
+  [dir='rtl'] .flip-rtl { --dir-flip: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}

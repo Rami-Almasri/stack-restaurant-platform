@@ -54,7 +54,7 @@ class CatalogSeeder extends Seeder
         $data = [
             // Breads (split shapes render a base + a crown)
             'brioche-bun' => ['Brioche Bun', 'خبز بريوش', 'bread', 0, 210, 6, 36, 5, ['gluten', 'egg', 'milk'], ['shape' => 'bun', 'color' => '#E9A23B', 'accent' => '#B86B1C', 'height' => 22], 'drop', ['vegetarian']],
-            'sesame-bun' => ['Toasted Sesame Bun', 'خبز بالسمسم', 'bread', 0, 200, 7, 35, 4, ['gluten', 'sesame'], ['shape' => 'bun', 'color' => '#E3A048', 'accent' => '#A86A26', 'height' => 22], 'drop', ['vegan', 'vegetarian']],
+            'sesame-bun' => ['Toasted Sesame Bun', 'خبز بالسمسم', 'bread', 0, 200, 7, 35, 4, ['gluten', 'sesame'], ['shape' => 'bun', 'color' => '#E3A048', 'accent' => '#A86A26', 'height' => 22, 'pattern' => 'seeds'], 'drop', ['vegan', 'vegetarian']],
             'potato-bun' => ['Potato Bun', 'خبز البطاطا', 'bread', 0, 190, 5, 34, 3, ['gluten', 'milk'], ['shape' => 'bun', 'color' => '#EDB45C', 'accent' => '#C2843A', 'height' => 20], 'drop', ['vegetarian']],
             'sourdough' => ['Toasted Sourdough', 'خبز العجين المخمر', 'bread', 0, 180, 6, 34, 1, ['gluten'], ['shape' => 'bread', 'color' => '#DDB27C', 'accent' => '#9E6B37', 'height' => 16], 'drop', ['vegan', 'vegetarian']],
             'tortilla' => ['Flour Tortilla', 'خبز التورتيلا', 'bread', 0, 210, 6, 35, 5, ['gluten'], ['shape' => 'tortilla', 'color' => '#EED9A8', 'accent' => '#C9A66B', 'height' => 6], 'slide', ['vegan', 'vegetarian']],

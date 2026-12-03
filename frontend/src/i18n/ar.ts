@@ -1,0 +1,70 @@
+import type { Dictionary } from './en';
+
+/** Arabic strings (RTL). Must mirror every key in en.ts — enforced by the Dictionary type. */
+export const ar: Dictionary = {
+  brand: { tagline: 'ابنِها على طريقتك.' },
+  nav: { menu: 'القائمة', build: 'اصنع برغرك', offers: 'العروض', about: 'قصتنا', contact: 'تواصل معنا', account: 'حسابي', signIn: 'تسجيل الدخول', cart: 'السلة', orders: 'طلباتي', search: 'بحث', kitchen: 'المطبخ', admin: 'الإدارة', driver: 'التوصيلات', skip: 'تخطَّ إلى المحتوى', language: 'English', theme: 'تبديل الوضع الداكن' },
+  common: {
+    loading: 'جارٍ التحميل…', retry: 'حاول مجددًا', save: 'حفظ', saving: 'جارٍ الحفظ…', cancel: 'إلغاء', delete: 'حذف', edit: 'تعديل', close: 'إغلاق', back: 'رجوع',
+    confirm: 'تأكيد', remove: 'إزالة', add: 'إضافة', apply: 'تطبيق', yes: 'نعم', no: 'لا', search: 'بحث', all: 'الكل', none: 'بدون', or: 'أو',
+    kcal: '{n} سعرة', minutes: '{n} دقيقة', free: 'مجانًا', from: 'ابتداءً من {price}', total: 'الإجمالي', subtotal: 'المجموع الفرعي', discount: 'الخصم',
+    delivery: 'التوصيل', tax: 'الضريبة', taxIncluded: 'شامل الضريبة', quantity: 'الكمية', notes: 'ملاحظات', optional: 'اختياري', required: 'مطلوب',
+    networkError: 'يبدو أنك غير متصل. طلبك محفوظ وسنحتفظ به حتى تعود.', somethingWrong: 'حدث خطأ ما.',
+    notFound: 'لم نتمكن من العثور على هذه الصفحة.', goHome: 'العودة للرئيسية', viewAll: 'عرض الكل', learnMore: 'اعرف المزيد', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط',
+  },
+  status: { closed: 'مغلق حاليًا', open: 'مفتوح الآن', opensAt: 'يفتح {time}', notAccepting: 'لا نستقبل الطلبات حاليًا' },
+  diet: { vegetarian: 'نباتي', vegan: 'نباتي صرف', halal: 'حلال', spicy: 'حار', gluten_free: 'خالٍ من الغلوتين', low_calorie: 'منخفض السعرات', high_protein: 'غني بالبروتين' },
+  badge: { popular: 'الأكثر طلبًا', new: 'جديد', featured: 'اختيار الشيف', customizable: 'خصّصه', soldOut: 'نفدت الكمية', lowStock: 'كمية محدودة' },
+  home: {
+    heroTitle: 'ابنِها على طريقتك.', heroSubtitle: 'اختر كل طبقة، وشاهدها تتكدّس، وسنطهوها تمامًا كما صممتها.',
+    ctaBuild: 'اصنع برغرك', ctaMenu: 'تصفح القائمة', featured: 'اختيارات الشيف', popular: 'الأكثر طلبًا', categories: 'ماذا تشتهي؟',
+    howTitle: 'أنت الشيف', how1: 'اختر القاعدة', how2: 'كدّس الطبقات', how3: 'نطهوها وتتابعها مباشرة',
+    reviewsTitle: 'آراء ضيوف موثّقين', storyTitle: 'قصتنا', hoursTitle: 'ساعات العمل', findUs: 'موقعنا', offersTitle: 'عروض هذا الأسبوع',
+  },
+  menu: {
+    title: 'القائمة', searchPlaceholder: 'ابحث عن برغر أو صلصة أو مكوّن…', filters: 'التصفية', dietary: 'النظام الغذائي', allergens: 'استبعد مسببات الحساسية',
+    maxCalories: 'الحد الأقصى للسعرات', maxPrice: 'الحد الأقصى للسعر', sort: 'الترتيب', sortDefault: 'المقترح', sortPriceAsc: 'السعر: من الأقل', sortPriceDesc: 'السعر: من الأعلى',
+    sortCalories: 'الأخف أولًا', sortPopular: 'الأكثر طلبًا', noResults: 'لا توجد أصناف مطابقة.', clearFilters: 'مسح التصفية', results: '{n} صنف',
+    buildThis: 'خصّص هذا', addToCart: 'أضف إلى السلة', unavailable: 'غير متوفر',
+  },
+  product: { ingredients: 'المكونات', allergens: 'مسببات الحساسية', nutrition: 'القيم الغذائية', reviews: 'التقييمات', noReviews: 'لا توجد تقييمات بعد.', related: 'يُطلب معه', startBuilding: 'خصّص واطلب', prepTime: 'جاهز خلال {n} دقيقة تقريبًا', allergenNote: 'يتعامل مطبخنا مع مسببات حساسية شائعة، ولا يمكننا ضمان خلو أي صنف من التلامس.', protein: 'بروتين', carbs: 'كربوهيدرات', fat: 'دهون' },
+  builder: {
+    title: 'اصنع {name}', yourCreation: 'إبداعك', startOver: 'ابدأ من جديد', startOverConfirm: 'العودة إلى الوصفة الأصلية؟', surprise: 'فاجئني', tryThis: 'أحتفظ بهذا',
+    chefBuild: 'استخدم وصفة الشيف', addToCart: 'أضف إلى السلة', updateCart: 'تحديث الصنف', added: 'أُضيف إلى سلتك', share: 'مشاركة', save: 'حفظ', saveName: 'سمِّ إبداعك',
+    saved: 'تم الحفظ في إبداعاتك', layers: 'الطبقات', dragHint: 'اسحب لإعادة الترتيب', rotate: 'تدوير', rotateLeft: 'تدوير لليسار', rotateRight: 'تدوير لليمين',
+    autoRotate: 'تدوير تلقائي', ingredientCount: 'يحتوي إبداعك على {n} مكونات', ready: 'إبداعك جاهز', next: 'التالي', previous: 'السابق', review: 'المراجعة',
+    searchIngredients: 'ابحث في المكونات', included: 'مضمّن', unavailable: 'غير متوفر حاليًا', fixedLayer: 'ثابت في مكانه', chooseOne: 'اختر 1',
+    chooseUpTo: 'اختر حتى {n}', chooseAtLeast: 'اختر {n} على الأقل', freeExtra: '{n} إضافة مجانًا', notes: 'ملاحظات للمطبخ', notesPlaceholder: 'مثال: محمّص أكثر، مقطوع نصفين',
+    oneAway: 'إضافة واحدة أخرى تجعلها مكتملة.', issuesTitle: 'قبل الإضافة:', combineSlot: 'خصّص {slot}', sharedBy: 'صممه {name}', sharedTitle: 'شاهد ما صممه أحدهم',
+    steps: { size: 'الحجم', base: 'القاعدة', protein: 'البروتين', cheese: 'الجبن', toppings: 'الإضافات', sauce: 'الصلصة', extras: 'إضافات مميزة', preparation: 'التحضير', drink: 'النكهة', side: 'الطبق الجانبي', review: 'المراجعة' },
+  },
+  cart: {
+    title: 'سلتك', empty: 'سلتك فارغة', emptyHint: 'لم تكدّس شيئًا بعد. ابدأ ببرغر واجعله على ذوقك.', checkout: 'إتمام الطلب', continue: 'متابعة التسوق',
+    duplicate: 'تكرار', saveLater: 'حفظ لوقت لاحق', moveToCart: 'نقل إلى السلة', savedForLater: 'محفوظ لوقت لاحق', coupon: 'رمز ترويجي', couponApply: 'تطبيق',
+    minimum: 'أضف {amount} للوصول إلى الحد الأدنى للطلب.', fixItem: 'هذا الصنف يحتاج إلى مراجعتك', editItem: 'تعديل', itemCount: '{n} أصناف',
+  },
+  checkout: {
+    title: 'إتمام الطلب', howToGet: 'كيف تريد استلامه؟', delivery: 'توصيل', pickup: 'استلام', dine_in: 'في المطعم', table: 'طاولة {n}', when: 'متى؟', asap: 'في أقرب وقت',
+    schedule: 'جدولة لوقت لاحق', contact: 'بياناتك', name: 'الاسم الكامل', phone: 'الهاتف', email: 'البريد الإلكتروني', address: 'عنوان التوصيل', savedAddresses: 'العناوين المحفوظة',
+    newAddress: 'عنوان جديد', line1: 'الشارع والرقم', building: 'المبنى', floor: 'الطابق', apartment: 'الشقة', city: 'المدينة', instructions: 'تعليمات التوصيل',
+    zone: 'منطقة التوصيل', payment: 'الدفع', cash: 'الدفع عند الاستلام', cashPickup: 'الدفع عند الكاونتر', stripe: 'بطاقة (دفع آمن)', notes: 'ملاحظات الطلب',
+    placeOrder: 'تأكيد الطلب · {total}', placing: 'جارٍ إرسال طلبك…', closedSchedule: 'نحن مغلقون الآن — جدول طلبك لوقت الافتتاح.', summary: 'ملخص الطلب', useMyLocation: 'استخدم موقعي',
+  },
+  order: {
+    title: 'الطلب رقم {number}', thanks: 'شكرًا لك يا {name}!', received: 'استلمنا طلبك.', track: 'تتبع الطلب', eta: 'الوقت المتوقع {time}', receipt: 'الإيصال', cancel: 'إلغاء الطلب',
+    cancelConfirm: 'هل تريد إلغاء هذا الطلب؟', reorder: 'اطلبه مجددًا', live: 'تحديثات مباشرة', polling: 'يتحدّث كل بضع ثوانٍ', payNow: 'إتمام الدفع',
+    paymentPending: 'بانتظار تأكيد الدفع…', paymentFailed: 'لم تتم عملية الدفع. يمكنك المحاولة مجددًا.', review: 'قيّم وجبتك',
+    statuses: { pending: 'تم استلام الطلب', confirmed: 'أكد المطعم الطلب', preparing: 'قيد التحضير', ready: 'جاهز', out_for_delivery: 'في الطريق إليك', delivered: 'تم التوصيل', cancelled: 'ملغى', rejected: 'لم يُقبل', refunded: 'تم الاسترداد', ready_pickup: 'جاهز للاستلام', completed: 'مكتمل' },
+  },
+  account: {
+    title: 'حسابك', profile: 'الملف الشخصي', addresses: 'العناوين', orders: 'الطلبات', creations: 'إبداعاتي المحفوظة', favorites: 'المفضلة', notifications: 'الإشعارات', privacy: 'الخصوصية',
+    signIn: 'تسجيل الدخول', signUp: 'إنشاء حساب', signOut: 'تسجيل الخروج', email: 'البريد الإلكتروني', password: 'كلمة المرور', confirmPassword: 'تأكيد كلمة المرور', name: 'الاسم الكامل', phone: 'الهاتف',
+    forgot: 'نسيت كلمة المرور؟', resetTitle: 'إعادة تعيين كلمة المرور', sendLink: 'إرسال رابط إعادة التعيين', newPassword: 'كلمة المرور الجديدة', noAccount: 'جديد هنا؟', haveAccount: 'لديك حساب؟',
+    marketing: 'أرسل لي العروض والأخبار (اختياري)', prefs: 'تفضيلات الإشعارات', prefEmail: 'تحديثات البريد', prefPush: 'الإشعارات الفورية', prefWhatsapp: 'تحديثات واتساب',
+    exportData: 'تنزيل بياناتي', deleteAccount: 'حذف حسابي', deleteConfirm: 'سيؤدي هذا إلى حذف حسابك نهائيًا. أدخل كلمة المرور للتأكيد.',
+    noOrders: 'لا توجد طلبات بعد.', noCreations: 'لا توجد إبداعات محفوظة بعد. صمّم شيئًا تحبه واحفظه.', noFavorites: 'لا توجد مفضلات بعد.', noAddresses: 'لا توجد عناوين محفوظة.',
+    makeDefault: 'تعيين كافتراضي', default: 'افتراضي', home: 'المنزل', work: 'العمل', other: 'آخر', verifyEmail: 'يرجى تأكيد بريدك الإلكتروني.', resend: 'إعادة الإرسال',
+  },
+  consent: { title: 'ملفات تعريف الارتباط', text: 'نستخدم ملفات أساسية لتشغيل الموقع، وبموافقتك تحليلات مجهولة لتحسين منشئ الطلبات.', accept: 'قبول التحليلات', decline: 'الأساسية فقط' },
+  footer: { rights: 'جميع الحقوق محفوظة.', privacy: 'الخصوصية', terms: 'الشروط', refunds: 'الاسترداد', deliveryPolicy: 'سياسة التوصيل', faq: 'الأسئلة الشائعة', help: 'المساعدة' },
+};
