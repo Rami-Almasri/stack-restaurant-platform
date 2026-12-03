@@ -16,6 +16,7 @@
     "laravel-echo": "^2.6.3",
     "motion": "^14.14.0",
     "pusher-js": "^8.6.0",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.7",
