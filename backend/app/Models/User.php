@@ -23,6 +23,9 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $hidden = ['password', 'remember_token'];
 
+    /** Mirror DB defaults so freshly created models are complete without a refetch. */
+    protected $attributes = ['role' => 'customer', 'locale' => 'en', 'marketing_opt_in' => false];
+
     protected function casts(): array
     {
         return [

@@ -1,0 +1,61 @@
+{
+  "$comment": "Shared by backend (tests/Feature/SharedPricingFixtureTest.php) and frontend (src/builder/engine.test.ts). Both engines must produce exactly these results. Money in cents.",
+  "product": {
+    "base_price": 800,
+    "base_calories": 0,
+    "groups": [
+      { "key": "bun", "step": "base", "selection": "single", "min_select": 1, "max_select": 1, "free_selections": 0, "options": [
+        { "key": "brioche", "price": 0, "calories": 200, "is_default": true, "default_quantity": 1, "min_quantity": 0, "max_quantity": 1, "is_removable": false, "is_reorderable": false, "layer_order": 0 }
+      ]},
+      { "key": "protein", "step": "protein", "selection": "multiple", "min_select": 1, "max_select": 2, "free_selections": 0, "options": [
+        { "key": "beef", "price": 350, "calories": 290, "is_default": true, "default_quantity": 1, "min_quantity": 0, "max_quantity": 3, "is_removable": true, "is_reorderable": true, "layer_order": 20 }
+      ]},
+      { "key": "cheese", "step": "cheese", "selection": "multiple", "min_select": 0, "max_select": 2, "free_selections": 0, "options": [
+        { "key": "cheddar", "price": 100, "calories": 80, "is_default": false, "default_quantity": 0, "min_quantity": 0, "max_quantity": 3, "is_removable": true, "is_reorderable": true, "layer_order": 30 },
+        { "key": "vegan", "price": 125, "calories": 70, "is_default": false, "default_quantity": 0, "min_quantity": 0, "max_quantity": 2, "is_removable": true, "is_reorderable": true, "layer_order": 31 }
+      ]},
+      { "key": "toppings", "step": "toppings", "selection": "multiple", "min_select": 0, "max_select": null, "free_selections": 0, "options": [
+        { "key": "tomato", "price": 50, "calories": 5, "is_default": true, "default_quantity": 1, "min_quantity": 0, "max_quantity": 2, "is_removable": true, "is_reorderable": true, "layer_order": 50 },
+        { "key": "lettuce", "price": 30, "calories": 5, "is_default": true, "default_quantity": 1, "min_quantity": 0, "max_quantity": 2, "is_removable": true, "is_reorderable": true, "layer_order": 55 }
+      ]},
+      { "key": "sauce", "step": "sauce", "selection": "multiple", "min_select": 0, "max_select": 3, "free_selections": 1, "options": [
+        { "key": "house", "price": 50, "calories": 60, "is_default": true, "default_quantity": 1, "min_quantity": 0, "max_quantity": 2, "is_removable": true, "is_reorderable": true, "layer_order": 60 },
+        { "key": "bbq", "price": 50, "calories": 45, "is_default": false, "default_quantity": 0, "min_quantity": 0, "max_quantity": 2, "is_removable": true, "is_reorderable": true, "layer_order": 60 },
+        { "key": "truffle", "price": 150, "calories": 90, "is_default": false, "default_quantity": 0, "min_quantity": 0, "max_quantity": 2, "is_removable": true, "is_reorderable": true, "layer_order": 60 }
+      ]},
+      { "key": "extras", "step": "extras", "selection": "multiple", "min_select": 0, "max_select": null, "free_selections": 0, "options": [
+        { "key": "bacon", "price": 200, "calories": 90, "is_default": false, "default_quantity": 0, "min_quantity": 0, "max_quantity": 3, "is_removable": true, "is_reorderable": true, "layer_order": 35 }
+      ]}
+    ],
+    "rules": [
+      { "type": "excludes", "option": "vegan", "target": "cheddar" },
+      { "type": "requires", "option": "truffle", "target": "beef" }
+    ]
+  },
+  "cases": [
+    { "name": "default build costs the base price", "options": { "brioche": 1, "beef": 1, "tomato": 1, "lettuce": 1, "house": 1 },
+      "expected": { "valid": true, "unit_price": 800, "calories": 560 } },
+    { "name": "cheese x2 and bacon (spec 109 item)", "options": { "brioche": 1, "beef": 1, "cheddar": 2, "bacon": 1, "tomato": 1, "lettuce": 1, "house": 1 },
+      "expected": { "valid": true, "unit_price": 1200, "calories": 810 } },
+    { "name": "removing a default ingredient is not refunded", "options": { "brioche": 1, "beef": 1, "lettuce": 1, "house": 1 },
+      "expected": { "valid": true, "unit_price": 800, "calories": 555 } },
+    { "name": "extra quantity of a default is charged per extra unit", "options": { "brioche": 1, "beef": 3, "tomato": 1, "lettuce": 1, "house": 1 },
+      "expected": { "valid": true, "unit_price": 1500, "calories": 1140 } },
+    { "name": "first extra sauce is free", "options": { "brioche": 1, "beef": 1, "tomato": 1, "lettuce": 1, "house": 1, "bbq": 1 },
+      "expected": { "valid": true, "unit_price": 800, "calories": 605 } },
+    { "name": "cheapest extra sauce is the free one", "options": { "brioche": 1, "beef": 1, "tomato": 1, "lettuce": 1, "house": 1, "bbq": 1, "truffle": 1 },
+      "expected": { "valid": true, "unit_price": 950, "calories": 695 } },
+    { "name": "quantity above max is rejected", "options": { "brioche": 1, "beef": 1, "cheddar": 4 },
+      "expected": { "valid": false, "issue": "quantity_too_high" } },
+    { "name": "mutually exclusive ingredients are rejected", "options": { "brioche": 1, "beef": 1, "cheddar": 1, "vegan": 1 },
+      "expected": { "valid": false, "issue": "rule_excludes" } },
+    { "name": "dependency rule is enforced", "options": { "brioche": 1, "cheddar": 1, "truffle": 1 },
+      "expected": { "valid": false, "issue": "rule_requires" } },
+    { "name": "required group minimum is enforced", "options": { "brioche": 1, "tomato": 1 },
+      "expected": { "valid": false, "issue": "group_min" } },
+    { "name": "non-removable bun cannot be removed", "options": { "beef": 1, "tomato": 1 },
+      "expected": { "valid": false, "issue": "option_required" } },
+    { "name": "group max selections is enforced", "options": { "brioche": 1, "beef": 1, "house": 1, "bbq": 1, "truffle": 1, "cheddar": 0 },
+      "expected": { "valid": true, "unit_price": 950, "calories": 685 } }
+  ]
+}

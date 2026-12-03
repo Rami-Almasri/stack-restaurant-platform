@@ -31,10 +31,11 @@ final class OrderTotals
     {
         $discount = max(0, min($discount, $subtotal));
         $fee = max(0, $deliveryFee - $deliveryDiscount);
-        $rate = $restaurant->tax_rate_bps;
+        $rate = (int) $restaurant->tax_rate_bps;
+        $inclusive = (bool) $restaurant->tax_inclusive;
 
-        $taxable = $subtotal - $discount + ($restaurant->tax_on_delivery ? $fee : 0);
-        if ($restaurant->tax_inclusive) {
+        $taxable = $subtotal - $discount + ((bool) $restaurant->tax_on_delivery ? $fee : 0);
+        if ($inclusive) {
             $tax = (int) round($taxable * $rate / (10000 + $rate), 0, PHP_ROUND_HALF_UP);
             $total = $subtotal - $discount + $fee;
         } else {
@@ -42,7 +43,7 @@ final class OrderTotals
             $total = $subtotal - $discount + $fee + $tax;
         }
 
-        return new self($subtotal, $discount, $fee, $deliveryDiscount, $tax, $total, $rate, $restaurant->tax_inclusive);
+        return new self($subtotal, $discount, $fee, $deliveryDiscount, $tax, $total, $rate, $inclusive);
     }
 
     public function toArray(): array

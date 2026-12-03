@@ -27,7 +27,7 @@ return [
             'coupons.manage', 'customers.view', 'audit.view',
         ],
         // Kitchen staff: see and progress orders, toggle stock – never prices or catalog.
-        'kitchen' => ['kitchen.view', 'orders.view', 'orders.update_status', 'inventory.view'],
+        'kitchen' => ['kitchen.view', 'orders.view', 'orders.update_status', 'inventory.view', 'inventory.manage'],
         // Drivers only see orders assigned to them (enforced in OrderPolicy).
         'driver' => ['delivery.view'],
         'customer' => [],
