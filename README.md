@@ -10,7 +10,7 @@ analytics.
 | **Backend** | Laravel 12 · PHP 8.2 · MySQL / MariaDB (PostgreSQL compatible) · Sanctum · Reverb · queues |
 | **Frontend** | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 · Motion · Zustand · React Router |
 | **Realtime** | Laravel Reverb (Pusher protocol); automatic polling fallback |
-| **Tests** | PHPUnit (60 tests) · Vitest (24 tests) · one shared pricing fixture used by both |
+| **Tests** | PHPUnit (61 tests) · Vitest (24 tests) · one shared pricing fixture used by both |
 
 
 ![STACK home — a burger assembles itself layer by layer](docs/screenshots/01-home.png)
@@ -154,7 +154,7 @@ only optional `VITE_API_URL` (leave empty when the API is served from the same o
 ## Testing
 
 ```bash
-cd backend && php artisan test      # 60 tests (in-memory SQLite)
+cd backend && php artisan test      # 61 tests (in-memory SQLite)
 cd frontend && npm test             # 24 tests (Vitest + Testing Library)
 cd frontend && npm run typecheck    # strict TypeScript
 ```
