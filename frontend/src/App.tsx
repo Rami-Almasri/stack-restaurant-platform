@@ -74,7 +74,7 @@ function RequireUser({ children }: { children: ReactNode }) {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.VITE_DEMO === '1' ? '/demos/stack' : undefined}>
       <Boot>
         <ErrorBoundary>
           <Suspense fallback={<Loading />}>

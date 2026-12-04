@@ -105,6 +105,9 @@ function StatusBanner() {
   const r = useRestaurant((s) => s.restaurant);
   const table = useUi((s) => s.table);
   if (!r) return null;
+  if (import.meta.env.VITE_DEMO === '1') {
+    return <div className="bg-ink px-4 py-2 text-center text-xs font-semibold text-bg sm:text-sm">Live demo · runs entirely in your browser. Accounts, kitchen display &amp; admin run on the Laravel API in the full app.</div>;
+  }
   if (table) {
     return <div className="bg-ink py-2 text-center text-sm font-semibold text-bg">{t('checkout.table', { n: table.number })} · {t('checkout.dine_in')}</div>;
   }
@@ -137,7 +140,7 @@ function ConsentBanner() {
   const { analyticsConsent, setConsent } = useUi();
   return (
     <AnimatePresence>
-      {analyticsConsent === 'unknown' && (
+      {analyticsConsent === 'unknown' && import.meta.env.VITE_DEMO !== '1' && (
         <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} transition={springs.soft}
           className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl rounded-2xl border border-line bg-surface p-4 shadow-float no-print" role="region" aria-label={t('consent.title')}>
           <p className="text-sm text-muted">{t('consent.text')} <Link to="/privacy" className="font-semibold text-ink underline">{t('footer.privacy')}</Link></p>

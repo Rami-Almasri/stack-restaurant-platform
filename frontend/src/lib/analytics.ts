@@ -44,6 +44,7 @@ export function registerProvider(p: AnalyticsProvider): void {
 }
 
 export function track(name: EventName, props: Record<string, unknown> & { product_id?: number | null } = {}): void {
+  if (import.meta.env.VITE_DEMO === '1') return;
   if (useUi.getState().analyticsConsent !== 'granted') return;
   const { product_id, ...properties } = props;
   queue.push({ name, product_id: product_id ?? null, properties });

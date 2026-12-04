@@ -5,7 +5,7 @@ import { FoodStack } from '@/food/FoodStack';
 import { useApi } from '@/hooks/useApi';
 import { useT } from '@/i18n';
 import { track } from '@/lib/analytics';
-import { api, ApiError } from '@/lib/api';
+import { api, ApiError, appUrl } from '@/lib/api';
 import { useSeo } from '@/lib/seo';
 import { useAuth } from '@/store/auth';
 import { useCart } from '@/store/cart';
@@ -137,7 +137,7 @@ export default function BuilderPage({ initial, sharedBy }: { initial?: { slug: s
   const share = async () => {
     try {
       const build = await api.post<SavedBuild>('/builds', { product_id: product.id, configuration: resolved.configuration, name: product.name });
-      const url = `${window.location.origin}/b/${build.share_token}`;
+      const url = appUrl(`/b/${build.share_token}`);
       track('build_shared', { product_id: product.id });
       if (navigator.share) await navigator.share({ title: t('builder.sharedTitle'), url }).catch(() => undefined);
       else { await navigator.clipboard.writeText(url); toast.success(t('common.copied')); }

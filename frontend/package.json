@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:demo": "tsc -b && vite build",
+    "demo:snapshot": "node scripts/record-demo-snapshot.mjs"
   },
   "dependencies": {
     "laravel-echo": "^2.6.3",

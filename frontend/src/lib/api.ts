@@ -69,6 +69,11 @@ interface RequestOptions {
 }
 
 async function request<T>(method: string, path: string, opts: RequestOptions = {}): Promise<{ data: T; meta?: PageMeta; message?: string }> {
+  // Static portfolio demo only: an in-browser API (tree-shaken out of normal builds).
+  if (import.meta.env.VITE_DEMO === '1') {
+    const { demoRequest } = await import('@/demo/mockApi');
+    return demoRequest(method, path, opts.query, opts.body) as Promise<{ data: T; meta?: PageMeta; message?: string }>;
+  }
   const headers: Record<string, string> = { Accept: 'application/json', 'Accept-Language': session.locale(), ...opts.headers };
   const token = session.token();
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -121,6 +126,11 @@ export const api = {
     URL.revokeObjectURL(a.href);
   },
 };
+
+/** Absolute storefront URL for a route (accounts for the demo's base path). */
+export function appUrl(path: string): string {
+  return `${window.location.origin}${import.meta.env.VITE_DEMO === '1' ? '/demos/stack' : ''}${path}`;
+}
 
 /** Client-generated idempotency key, stable for one checkout attempt. */
 export function newIdempotencyKey(): string {

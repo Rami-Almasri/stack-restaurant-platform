@@ -7,9 +7,12 @@ import { defineConfig } from 'vite';
 // Dev: http://localhost:5180, API proxied to Laravel on :8100.
 // Build: emitted into backend/public/app, where Laravel serves it with SEO tags injected
 // at the <!--app-head--> placeholder (see backend/app/Http/Controllers/WebController.php).
+// VITE_DEMO=1 builds the self-contained portfolio demo (in-browser API, served at /demos/stack/).
+const demo = process.env.VITE_DEMO === '1';
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: process.env.NODE_ENV === 'production' ? '/app/' : '/',
+  base: demo ? '/demos/stack/' : process.env.NODE_ENV === 'production' ? '/app/' : '/',
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: {
     port: 5180,
@@ -21,7 +24,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../backend/public/app',
+    outDir: demo ? (process.env.DEMO_OUT ?? 'dist-demo') : '../backend/public/app',
     emptyOutDir: true,
     sourcemap: false,
     target: 'es2022',
