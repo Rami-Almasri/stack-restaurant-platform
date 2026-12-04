@@ -153,6 +153,16 @@ class ConfigurationResolver
                 }
             }
 
+            // In a pick-one step, a default that was swapped for another choice is "replaced",
+            // not "removed" (kitchen tickets show the new choice; analytics don't count it as removal).
+            if ($group->selection === OptionSelection::Single && array_filter($groupLines, fn ($l) => $l['change'] === 'chosen')) {
+                foreach ($lines as $i => $l) {
+                    if ($l['group_id'] === $group->id && $l['change'] === 'removed') {
+                        $lines[$i]['change'] = 'replaced';
+                    }
+                }
+            }
+
             if ($group->free_selections > 0) {
                 $lines = $this->applyFreeSelections($lines, $group->id, $group->free_selections);
             }

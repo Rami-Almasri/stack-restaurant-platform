@@ -9,7 +9,7 @@ import type { BuilderGroup, BuilderOption, BuilderProduct, Configuration, Issue,
  */
 
 export type Quantities = Record<number, number>;
-export type ChangeKind = 'added' | 'removed' | 'extra' | 'reduced' | 'default' | 'chosen' | 'none';
+export type ChangeKind = 'added' | 'removed' | 'replaced' | 'extra' | 'reduced' | 'default' | 'chosen' | 'none';
 
 export interface Line {
   option: BuilderOption;
@@ -166,6 +166,10 @@ export function resolve(product: BuilderProduct, config: Configuration | null | 
     if (max !== null && selected > max) issues.push({ code: 'group_max', message: messages.groupMax(group.name, max) });
     if (group.selection === 'single') {
       for (const l of groupLines) if (l.quantity > 1) issues.push({ code: 'quantity_too_high', message: messages.quantityTooHigh(l.option.name, 1), option_id: l.option.id });
+    }
+    // A default swapped for another choice in a pick-one step is "replaced", not "removed".
+    if (group.selection === 'single' && groupLines.some((l) => l.change === 'chosen')) {
+      lines = lines.map((l) => (l.group.id === group.id && l.change === 'removed' ? { ...l, change: 'replaced' } : l));
     }
     if (group.free_selections > 0) lines = applyFreeSelections(lines, group.id, group.free_selections);
   }

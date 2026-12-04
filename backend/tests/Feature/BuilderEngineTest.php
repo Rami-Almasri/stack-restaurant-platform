@@ -50,6 +50,22 @@ class BuilderEngineTest extends TestCase
         $this->assertSame(['Brioche', 'Lettuce', 'Beef', 'Cheddar', 'Tomato', 'House'], array_column($r->layers, 'name'));
     }
 
+    public function test_swapping_a_single_choice_marks_the_default_replaced_not_removed(): void
+    {
+        $bunGroup = $this->burger->optionGroups()->where('step', 'base')->first();
+        $sesame = \App\Models\ProductOption::create([
+            'product_id' => $this->burger->id, 'group_id' => $bunGroup->id, 'ingredient_id' => $this->ingredients['brioche']->id,
+            'name' => ['en' => 'Sesame'], 'is_default' => false, 'max_quantity' => 1, 'layer_order' => 0, 'is_reorderable' => false,
+        ]);
+        $this->burger->options()->where('id', $this->opt['brioche'])->update(['is_removable' => true]);
+
+        $r = $this->resolve(['options' => [['id' => $sesame->id, 'qty' => 1], ['id' => $this->opt['beef'], 'qty' => 1]]]);
+        $changes = collect($r->lines)->pluck('change', 'option_id');
+        $this->assertSame('replaced', $changes[$this->opt['brioche']]);
+        $this->assertSame('chosen', $changes[$sesame->id]);
+        $this->assertContains('replaced', array_column($r->toSnapshot()['options'], 'change'));
+    }
+
     public function test_unknown_option_is_rejected(): void
     {
         $r = $this->resolve(['options' => [['id' => 999999, 'qty' => 1]]]);

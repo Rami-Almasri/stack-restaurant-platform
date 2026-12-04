@@ -94,6 +94,10 @@ describe('editing helpers', () => {
     const next = setQuantity(two, cfg({ brioche: 1, beef: 1 }), 999, 1);
     expect(next.options.map((o) => o.id)).toContain(999);
     expect(next.options.map((o) => o.id)).not.toContain(ids.brioche);
+    // The swapped-out default is "replaced", not "removed" (kitchen tickets / analytics).
+    const r = resolve(two, next);
+    expect(r.lines.find((l) => l.option.id === ids.brioche)?.change).toBe('replaced');
+    expect(r.lines.find((l) => l.option.id === 999)?.change).toBe('chosen');
   });
 
   it('caps quantity at max', () => {

@@ -51,7 +51,7 @@ final class ResolvedItem
     /** @return list<array<string,mixed>> lines the customer actually changed or chose */
     public function selectedLines(): array
     {
-        return array_values(array_filter($this->lines, fn ($l) => $l['quantity'] > 0 || $l['change'] === 'removed'));
+        return array_values(array_filter($this->lines, fn ($l) => $l['quantity'] > 0 || in_array($l['change'], ['removed', 'replaced'], true)));
     }
 
     /** Fully resolved, self-contained record stored on order items (survives catalog changes). */

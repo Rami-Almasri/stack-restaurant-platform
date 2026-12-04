@@ -114,7 +114,7 @@ export function FoodBuilder({ product, configuration, onChange, currency, allerg
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] lg:gap-10">
       {/* ── Visual ── */}
-      <section aria-label={t('builder.yourCreation')} className="lg:sticky lg:top-20 lg:self-start">
+      <section aria-label={t('builder.yourCreation')} className="min-w-0 lg:sticky lg:top-20 lg:self-start">
         <div className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_30%,color-mix(in_oklab,var(--brand)_14%,var(--surface))_0%,var(--surface-2)_70%)] px-2 pb-4 pt-6">
           <div ref={visualRef}>
             {isCombo ? <ComboVisual resolved={resolved} assembleKey={assembleKey} /> : (
@@ -160,7 +160,7 @@ export function FoodBuilder({ product, configuration, onChange, currency, allerg
                     {group.options.length > 6 && (
                       <div className="mb-3"><Input placeholder={t('builder.searchIngredients')} value={query} onChange={(e) => setQuery(e.target.value)} aria-label={t('builder.searchIngredients')} /></div>
                     )}
-                    <div role={group.selection === 'single' ? 'radiogroup' : 'group'} aria-label={group.name} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    <div role={group.selection === 'single' ? 'radiogroup' : 'group'} aria-label={group.name} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                       {visibleOptions.map((o) => (
                         <OptionCard key={o.id} option={o} group={group} quantity={q[o.id] ?? 0} currency={currency} allergenNames={allergenNames}
                           delta={marginalPrice(product, configuration, o.id)} hasIssue={issuesByOption.has(o.id)} onChange={(qty) => change(o.id, qty)}

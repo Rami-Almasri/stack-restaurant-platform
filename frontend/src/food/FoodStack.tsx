@@ -53,8 +53,19 @@ export function FoodStack({ layers, layout = 'stack', size = 'lg', interactive =
   const [dragging, setDragging] = useState(false);
   const [visible, setVisible] = useState(assemble ? 0 : Number.POSITIVE_INFINITY);
   const drag = useRef<{ x: number; y: number } | null>(null);
+  const outer = useRef<HTMLDivElement>(null);
+  const [available, setAvailable] = useState<number | null>(null);
   const dir = (document.documentElement.dir === 'rtl' ? -1 : 1) as 1 | -1;
-  const width = WIDTHS[size];
+  // Never wider than the space we're given (small phones): every dimension derives from `width`.
+  const width = available ? Math.max(70, Math.min(WIDTHS[size], available - PAD * 2 - 40)) : WIDTHS[size];
+
+  useEffect(() => {
+    const el = outer.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(([entry]) => setAvailable(Math.floor(entry.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Staggered assembly.
   useEffect(() => {
@@ -119,7 +130,7 @@ export function FoodStack({ layers, layout = 'stack', size = 'lg', interactive =
   const description = label ?? layers.map((l) => (l.quantity > 1 ? `${l.name} ×${l.quantity}` : l.name)).join(', ');
 
   return (
-    <div className={className}>
+    <div ref={outer} className={className}>
       <div
         role="img"
         aria-label={description}
@@ -179,7 +190,7 @@ function StackView({ layers, width, reduced, angle, tilt, highlight, dir }: { la
 
   const all = crown ? [...slices, crown] : slices;
   const positions: number[] = [];
-  let y = 18;
+  let y = (width / 2) * tilt + PAD + 8;
   for (const s of all) {
     positions.push(y);
     y += Math.max(2, s.t - s.overlap);

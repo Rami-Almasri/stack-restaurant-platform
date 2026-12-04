@@ -12,7 +12,30 @@ analytics.
 | **Realtime** | Laravel Reverb (Pusher protocol); automatic polling fallback |
 | **Tests** | PHPUnit (60 tests) · Vitest (24 tests) · one shared pricing fixture used by both |
 
+
+![STACK home — a burger assembles itself layer by layer](docs/screenshots/01-home.png)
+
+## Screenshots
+
+| Food builder (customised) | Drag-to-reorder layers |
+|---|---|
+| ![Builder](docs/screenshots/05-builder-customised.png) | ![Layers](docs/screenshots/06-builder-layers.png) |
+| **Review step: nutrition & allergens** | **Live order tracking** |
+| ![Review](docs/screenshots/07-builder-review.png) | ![Tracking](docs/screenshots/10-order-tracking.png) |
+| **Kitchen display (realtime)** | **Admin analytics** |
+| ![Kitchen](docs/screenshots/14-kitchen.png) | ![Dashboard](docs/screenshots/15-admin-dashboard.png) |
+| **Composition editor with live preview** | **Ingredient visual & animation editor** |
+| ![Composition editor](docs/screenshots/16-admin-composition-editor.png) | ![Visual editor](docs/screenshots/17-admin-visual-editor.png) |
+| **Arabic / RTL** | **Menu** |
+| ![Arabic](docs/screenshots/13-arabic-builder.png) | ![Menu](docs/screenshots/02-menu.png) |
+
+<p align="center">
+  <img src="docs/screenshots/11-mobile-builder.png" width="260" alt="Mobile builder" />
+  <img src="docs/screenshots/12-mobile-home.png" width="260" alt="Mobile home" />
+</p>
+
 ---
+
 
 ## What's in the box
 
