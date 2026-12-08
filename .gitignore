@@ -7,3 +7,4 @@ Thumbs.db
 !.env.example
 backend/public/app/
 frontend/dist/
+docs/linkedin/
